@@ -86,6 +86,15 @@ leaves margin on every test:
   (as Warsaw's 421 km shows: our 515 km still passes every test, but scores
   above 100).
 
+## Submission answers (one per line)
+
+- **Practice score:** 74.1 (Berlin 48.9, Madrid 65.0, Seoul 59.7, Vienna 74.4, Warsaw 122.3; the real railway is beaten on all three tests in 5 of 5 cities).
+- **How the recipe works:** A 2-edge-connected core over all 50 population peaks (Euclidean MST plus greedy Delaunay chords until mean peak-to-peak detour is at most 1.30, trimmed by edge-removal/swap local search) makes the cut-off share zero and trips direct; tree branches then grow from that core along a 1 km lattice of populated cells (and from points on the core's own track), always adding the boundary step with the most newly served people per km until 78% of people live within 1 km of track.
+- **The change that saved the most track:** Making the peak core 2-edge-connected with detour-aware chords instead of a spanning tree or a dense triangulation, so coverage branches can be pure dead ends with zero cut-off, then local-search removal/swap of redundant core edges and attaching branches directly to core track (about 10-25 km saved per city).
+- **Where I think it will fail:** A city whose real railway already covers more than 78% of the box (or has a mean detour below about 1.30, or is much shorter while almost loop-free), and a sprawling multi-nuclear city where the 2-connected backbone over all 50 peaks alone approaches the real track length (Warsaw-like: our 515 km still passes every test but scores 122.3).
+
+The same four answers are in `submission-answers.json`.
+
 ## Licence / credits
 
 The kit, cities, scorer and poster belong to the bounty's author
